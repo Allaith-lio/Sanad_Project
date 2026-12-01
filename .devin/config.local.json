@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Exec(npx tsc)",
+      "Exec(curl)",
+      "Exec(npx eslint)",
+      "Exec(powershell)",
+      "Exec(mongosh)",
+      "Exec(findstr)",
+      "Exec(npm run)",
+      "Exec(netstat)",
+      "Exec(git add)"
+    ]
+  }
+}
