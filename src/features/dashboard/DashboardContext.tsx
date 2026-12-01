@@ -153,7 +153,7 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
       setMedicines(inventory.data.map((item) => ({
         id: item.id,
         name: item.medicine.name,
-        batch: item.medicine_id,
+        batch: "",
         quantity: item.quantity,
         unit: "Boxes" as Unit,
         expiry: item.expiry_date,

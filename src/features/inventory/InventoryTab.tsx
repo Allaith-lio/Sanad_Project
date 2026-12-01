@@ -105,7 +105,7 @@ export default function InventoryTab() {
                 return (
                   <tr key={m.id} className="border-t border-border transition-colors hover:bg-surface-secondary/60">
                     <td className="px-5 py-3.5 font-semibold">{m.name}</td>
-                    <td className="whitespace-nowrap px-5 py-3.5 font-mono text-xs text-muted">{m.batch}</td>
+                    <td className="whitespace-nowrap px-5 py-3.5 font-mono text-xs text-muted">{m.batch || "—"}</td>
                     <td className="px-5 py-3.5">
                       <span className={isLowStock(m) ? "font-semibold text-danger" : "font-medium"}>
                         {m.quantity} {m.unit}
@@ -124,7 +124,7 @@ export default function InventoryTab() {
                         <button
                           type="button"
                           onClick={() => {
-                            if (window.confirm(`Remove ${m.name} (${m.batch}) from inventory?`)) void removeMedicine(m.id);
+                            if (window.confirm(`Remove ${m.name}${m.batch ? ` (${m.batch})` : ""} from inventory?`)) void removeMedicine(m.id);
                           }}
                           disabled={busyKeys.has(`remove:${m.id}`)}
                           aria-label={`Remove ${m.name}`}

@@ -39,7 +39,7 @@ export function buildAlerts(medicines: Medicine[]): Alert[] {
         type: "expiry",
         severity: "critical",
         title: `Expires in ${days} day${days === 1 ? "" : "s"}`,
-        detail: `${m.quantity} ${m.unit} left in batch ${m.batch}. Offer it to a nearby pharmacy before it is wasted.`,
+        detail: `${m.quantity} ${m.unit} left. Offer it to a nearby pharmacy before it is wasted.`,
         medicine: m,
       });
     } else if (days <= EXPIRY_WARNING_DAYS) {
@@ -48,7 +48,7 @@ export function buildAlerts(medicines: Medicine[]): Alert[] {
         type: "expiry",
         severity: "warning",
         title: `Expires in ${days} days`,
-        detail: `${m.quantity} ${m.unit} in batch ${m.batch}. Plan to use it or offer it on the exchange.`,
+        detail: `${m.quantity} ${m.unit}. Plan to use it or offer it on the exchange.`,
         medicine: m,
       });
     }
