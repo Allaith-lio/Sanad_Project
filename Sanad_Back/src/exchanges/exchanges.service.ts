@@ -47,7 +47,7 @@ export class ExchangesService {
     const pharmacy = await this.getPharmacy(user);
     const requests = await this.exchanges
       .find({
-        providerPharmacyId: pharmacy._id,
+        requesterPharmacyId: pharmacy._id,
         status: { $in: ['requested', 'accepted'] },
       })
       .sort({ createdAt: -1 })
@@ -560,25 +560,27 @@ export class ExchangesService {
 
   private async serializeIncoming(
     exchange: HydratedDocument<ExchangeRequest>,
-    provider: HydratedDocument<Pharmacy>,
+    requester: HydratedDocument<Pharmacy>,
   ) {
-    const [requester, medicine] = await Promise.all([
-      this.pharmacies
-        .findById(exchange.requesterPharmacyId)
-        .select('name village phone latitude longitude')
-        .exec(),
+    const [provider, medicine] = await Promise.all([
+      exchange.providerPharmacyId
+        ? this.pharmacies
+            .findById(exchange.providerPharmacyId)
+            .select('name village phone latitude longitude')
+            .exec()
+        : null,
       this.medicines.findById(exchange.medicineId).select('name').exec(),
     ]);
-    if (!requester || !medicine) {
+    if (!provider || !medicine) {
       throw new NotFoundException('Exchange request data was not found');
     }
     return {
       id: exchange.id,
       medicine: medicine.name,
       quantity: exchange.quantity,
-      requester_pharmacy: requester.name,
-      village: requester.village,
-      distance_km: Number(haversineDistanceKm(provider, requester).toFixed(1)),
+      requester_pharmacy: provider.name,
+      village: provider.village,
+      distance_km: Number(haversineDistanceKm(requester, provider).toFixed(1)),
       reason: exchange.reason,
       status: exchange.status,
       created_at: exchange.createdAt,
