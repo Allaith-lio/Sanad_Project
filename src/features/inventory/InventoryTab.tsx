@@ -14,6 +14,8 @@ import {
   toneClass,
 } from "../../utils/expiry";
 import type { Medicine } from "../../types";
+import { useToast } from "../../context/ToastContext";
+import { apiErrorMessage } from "../../api/client";
 
 type Filter = "all" | "expiring" | "low" | "expired";
 
@@ -26,7 +28,18 @@ const filters: { id: Filter; label: string; test: (m: Medicine) => boolean }[] =
 
 export default function InventoryTab() {
   const { medicines, removeMedicine, busyKeys } = useDashboard();
+  const { showToast } = useToast();
   const [query, setQuery] = useState("");
+
+  const handleRemove = async (m: Medicine) => {
+    if (!window.confirm(`Remove ${m.name}${m.batch ? ` (${m.batch})` : ""} from inventory?`)) return;
+    try {
+      await removeMedicine(m.id);
+      showToast("Medicine removed successfully", "success");
+    } catch (error) {
+      showToast(apiErrorMessage(error, "Could not remove this medicine."), "error");
+    }
+  };
   const [filter, setFilter] = useState<Filter>("all");
 
   const rows = useMemo(() => {
@@ -123,9 +136,7 @@ export default function InventoryTab() {
                       <div className="flex items-center justify-end gap-1.5">
                         <button
                           type="button"
-                          onClick={() => {
-                            if (window.confirm(`Remove ${m.name}${m.batch ? ` (${m.batch})` : ""} from inventory?`)) void removeMedicine(m.id);
-                          }}
+                          onClick={() => void handleRemove(m)}
                           disabled={busyKeys.has(`remove:${m.id}`)}
                           aria-label={`Remove ${m.name}`}
                           className={`${btnSmDanger} w-10 h-10 px-0 disabled:opacity-50`}

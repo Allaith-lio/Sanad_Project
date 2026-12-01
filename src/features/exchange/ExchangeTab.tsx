@@ -3,6 +3,8 @@ import { Check, Inbox, Loader2, MapPin, Send, X } from "lucide-react";
 import { useDashboard } from "../dashboard/DashboardContext";
 import { btnSm, btnSmPrimary } from "../../components/ui/buttons";
 import { toneClass, type Tone } from "../../utils/expiry";
+import { useToast } from "../../context/ToastContext";
+import { apiErrorMessage } from "../../api/client";
 import type { ExchangeEntry, ExchangeStatus } from "../../types";
 
 const statusTone: Record<ExchangeStatus, { label: string; tone: Tone }> = {
@@ -80,6 +82,15 @@ function Card({ entry, children }: { entry: ExchangeEntry; children?: ReactNode 
 
 export default function ExchangeTab() {
   const { exchanges, availableExchanges, confirmExchange, requestExchange, acceptExchange, completeExchange, busyKeys } = useDashboard();
+  const { showToast } = useToast();
+  const run = async (action: () => Promise<void>, success: string, failure: string) => {
+    try {
+      await action();
+      showToast(success, "success");
+    } catch (error) {
+      showToast(apiErrorMessage(error, failure), "error");
+    }
+  };
   const busy = (key: string) => busyKeys.has(key);
   const cardBusy = (id: string) => [...busyKeys].some((k) => k.startsWith(`ex:${id}:`));
 
@@ -101,7 +112,7 @@ export default function ExchangeTab() {
             <Card key={e.id} entry={e}>
               <button
                 type="button"
-                onClick={() => confirmExchange(e.id, "confirm")}
+                onClick={() => run(() => confirmExchange(e.id, "confirm"), "Exchange confirmed and opened", "Could not confirm this exchange.")}
                 disabled={cardBusy(e.id)}
                 className={`${btnSmPrimary} disabled:opacity-50`}
               >
@@ -110,7 +121,7 @@ export default function ExchangeTab() {
               </button>
               <button
                 type="button"
-                onClick={() => confirmExchange(e.id, "dismiss")}
+                onClick={() => run(() => confirmExchange(e.id, "dismiss"), "Alert dismissed", "Could not dismiss this alert.")}
                 disabled={cardBusy(e.id)}
                 className={`${btnSm} disabled:opacity-50`}
               >
@@ -127,7 +138,7 @@ export default function ExchangeTab() {
             <Card key={e.id} entry={e}>
               <button
                 type="button"
-                onClick={() => requestExchange(e.id)}
+                onClick={() => run(() => requestExchange(e.id), "Exchange requested successfully", "Could not request this exchange.")}
                 disabled={busy(`ex:${e.id}:request`)}
                 className={`${btnSmPrimary} disabled:opacity-50`}
               >
@@ -146,7 +157,7 @@ export default function ExchangeTab() {
                 <>
                   <button
                     type="button"
-                    onClick={() => acceptExchange(e.id, "accept")}
+                    onClick={() => run(() => acceptExchange(e.id, "accept"), "Exchange accepted", "Could not accept this exchange.")}
                     disabled={cardBusy(e.id)}
                     className={`${btnSmPrimary} disabled:opacity-50`}
                   >
@@ -155,7 +166,7 @@ export default function ExchangeTab() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => acceptExchange(e.id, "reject")}
+                    onClick={() => run(() => acceptExchange(e.id, "reject"), "Exchange declined", "Could not decline this exchange.")}
                     disabled={cardBusy(e.id)}
                     className={`${btnSm} disabled:opacity-50`}
                   >
@@ -168,7 +179,7 @@ export default function ExchangeTab() {
               {e.status === "accepted" && (
                 <button
                   type="button"
-                  onClick={() => completeExchange(e.id)}
+                  onClick={() => run(() => completeExchange(e.id), "Exchange completed successfully", "Could not complete this exchange.")}
                   disabled={busy(`ex:${e.id}:complete`)}
                   className={`${btnSmPrimary} disabled:opacity-50`}
                 >
@@ -187,7 +198,7 @@ export default function ExchangeTab() {
               {e.status === "accepted" && (
                 <button
                   type="button"
-                  onClick={() => completeExchange(e.id)}
+                  onClick={() => run(() => completeExchange(e.id), "Exchange completed successfully", "Could not complete this exchange.")}
                   disabled={busy(`ex:${e.id}:complete`)}
                   className={`${btnSmPrimary} disabled:opacity-50`}
                 >

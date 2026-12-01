@@ -6,8 +6,7 @@ import { useAuth } from "../../context/AuthContext";
 const baseLinks = [
   { label: "Home", to: "/" },
   { label: "About Us", to: "/about" },
-  { label: "How It Works", to: "/#how-it-works" },
-  { label: "Live Network", to: "/#live-network" },
+  { label: "Contact US", to: "/contact" },
 ];
 
 const legal = ["Privacy Policy", "Terms of Use"];
@@ -16,7 +15,7 @@ export default function Footer() {
   const { profile } = useAuth();
   const links = [
     ...baseLinks,
-    profile ? { label: "Pharmacy Dashboard", to: "/dashboard" } : { label: "Portal Sign In", to: "/login" },
+    profile ? { label: "Pharmacy Dashboard", to: "/dashboard" } : { label: "Sign In", to: "/login" },
   ];
   return (
     <footer className="mt-auto border-t border-border bg-surface">

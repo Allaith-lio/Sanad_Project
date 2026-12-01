@@ -10,8 +10,7 @@ export interface LogoProps {
   imgProps?: Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "alt" | "className">;
 }
 
-const DEFAULT_LOGO_SRC =
-  "https://lh3.googleusercontent.com/aida-public/AB6AXuAQtgYs-R3Hq7dH6c26sa6iK1OCxUWfRqwKcTOcnDJo-P7ADRbKnmyeH1-ll-PnB6_UMIH2tCbAHnsDBh2yGcMmBxBDGDE_-PxNFt8g4pIsFZx5zsSqYJXWu3vsCxvDPl-lhk384RkbZT8IWLGdIutHhZDPGTVwlQiArPHqBJQaS42lsJezC16QXE8At0YQOsHvZJfbsQvnj4lYOPC2lw1Q8DXPnSyLK-eaMc6bY0s";
+const DEFAULT_LOGO_SRC = "/images/sanad.jpg";
 
 export function Logo({
   showBadge = true,

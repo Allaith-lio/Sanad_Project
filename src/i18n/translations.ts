@@ -232,7 +232,7 @@ export const translations: Record<Language, Translations> = {
     hero: {
       mvpBadge: "MVP for village pharmacies in the Latakia countryside",
       title: "Zero Stockouts. Zero Medicine Waste. Powered by Nearby Pharmacies.",
-      subtitle: "Sanad (سند) helps village pharmacies track their medicine stock, get warned before expiry, and request missing medicines from nearby pharmacies — replacing paper ledgers and closing the gap between pharmacies.",
+      subtitle: "Sanad helps village pharmacies track their medicine stock, get warned before expiry, and request missing medicines from nearby pharmacies — replacing paper ledgers and closing the gap between pharmacies.",
       getStarted: "Get Started",
       howItWorks: "How It Works",
     },

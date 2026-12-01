@@ -4,12 +4,12 @@ import {
   ArrowLeftRight,
   ArrowRight,
   ArrowUpRight,
+  CalendarDays,
   Hourglass,
   Inbox,
   MapPin,
   Package,
   PackageMinus,
-  Plus,
   Repeat,
   Send,
   ShieldCheck,
@@ -18,7 +18,6 @@ import {
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { useDashboard } from "../../features/dashboard/DashboardContext";
-import { useDashboardActions } from "../../features/dashboard/outletContext";
 import { buildAlerts } from "../../utils/alerts";
 import { daysLabel, daysUntil, formatDate, isLowStock, toneClass, type Tone } from "../../utils/expiry";
 import { expiryOutlook, type OutlookBucket } from "../../utils/outlook";
@@ -114,7 +113,6 @@ function exchangeSubtitle(e: ExchangeEntry): string {
 export default function OverviewPage() {
   const { medicines, exchanges, summary } = useDashboard();
   const { profile } = useAuth();
-  const { openAddMedicine, openRequest } = useDashboardActions();
   const { ref: chartsRef, visible: chartsVisible } = useReveal<HTMLDivElement>();
   const { ref: bottomRef, visible: bottomVisible } = useReveal<HTMLDivElement>();
   const revealClass = (v: boolean) =>
@@ -148,6 +146,7 @@ export default function OverviewPage() {
   const hour = new Date().getHours();
   const greeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
   const firstName = profile?.pharmacistName?.trim().split(/\s+/)[0];
+  const today = new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 
   return (
     <div className="animate-fade-up space-y-6">
@@ -171,13 +170,24 @@ export default function OverviewPage() {
               <span className="truncate">{profile?.location ?? "Sanad workspace"}</span>
             </p>
           </div>
-          <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={openAddMedicine} className="btn-primary">
-              <Plus size={16} /> Add medicine
-            </button>
-            <button type="button" onClick={() => openRequest()} className="btn-secondary">
-              <Send size={16} /> View exchanges
-            </button>
+          <div className="flex flex-col gap-2 sm:items-end">
+            <p className="flex items-center gap-1.5 text-sm font-semibold">
+              <CalendarDays size={16} className="shrink-0 text-primary" />
+              {today}
+            </p>
+            {alerts.length > 0 ? (
+              <Link
+                to="/dashboard/alerts"
+                className="status-badge status-warning transition-opacity hover:opacity-80"
+              >
+                <Hourglass size={14} />
+                {alerts.length} {alerts.length === 1 ? "item needs" : "items need"} attention today
+              </Link>
+            ) : (
+              <span className="status-badge status-success">
+                <ShieldCheck size={14} /> All clear today
+              </span>
+            )}
           </div>
         </div>
       </section>

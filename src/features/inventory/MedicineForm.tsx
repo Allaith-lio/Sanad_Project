@@ -5,9 +5,11 @@ import { medicineSchema, type MedicineValues } from "../../schemas/medicineSchem
 import FormField from "../../components/ui/FormField";
 import { useDashboard } from "../dashboard/DashboardContext";
 import { apiErrorMessage } from "../../api/client";
+import { useToast } from "../../context/ToastContext";
 
 export default function MedicineForm({ onDone }: { onDone: () => void }) {
   const { addMedicine } = useDashboard();
+  const { showToast } = useToast();
   const {
     register,
     handleSubmit,
@@ -40,6 +42,7 @@ export default function MedicineForm({ onDone }: { onDone: () => void }) {
         expiry: v.expiry,
         minThreshold: Number(v.minThreshold),
       });
+      showToast("Medicine added successfully", "success");
       onDone();
     } catch (error) {
       const message = apiErrorMessage(error, "Could not add this medicine.");
